@@ -20,7 +20,9 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_16.3.app
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install Cocoapods
         run: gem install cocoapods --no-document --quiet
@@ -46,7 +48,6 @@ jobs:
       LC_ALL: en_US.UTF-8
       DEVELOPER_DIR: /Applications/Xcode_16.3.app
       WORKSPACE_NAME: SDWebImage.xcworkspace
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       iosDestination: generic/platform=iOS Simulator
       macOSDestination: platform=macOS,arch=x86_64
       macCatalystDestination: platform=macOS,arch=x86_64,variant=Mac Catalyst
@@ -55,7 +56,9 @@ jobs:
       visionOSDestination: generic/platform=visionOS Simulator
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install Cocoapods
         run: gem install cocoapods --no-document --quiet
@@ -126,9 +129,10 @@ jobs:
             flag: visionos
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Cocoapods
         run: gem install cocoapods --no-document --quiet
@@ -171,7 +175,9 @@ jobs:
       SCHEME_NAME: SDWebImage
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Build the SwiftPM
         run: |
