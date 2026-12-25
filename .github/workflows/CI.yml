@@ -20,7 +20,9 @@ jobs:
       DEVELOPER_DIR: /Applications/Xcode_16.3.app
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install Cocoapods
         run: gem install cocoapods --no-document --quiet
@@ -46,7 +48,6 @@ jobs:
       LC_ALL: en_US.UTF-8
       DEVELOPER_DIR: /Applications/Xcode_16.3.app
       WORKSPACE_NAME: SDWebImage.xcworkspace
-      CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       iosDestination: generic/platform=iOS Simulator
       macOSDestination: platform=macOS,arch=x86_64
       macCatalystDestination: platform=macOS,arch=x86_64,variant=Mac Catalyst
@@ -55,7 +56,9 @@ jobs:
       visionOSDestination: generic/platform=visionOS Simulator
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install Cocoapods
         run: gem install cocoapods --no-document --quiet
@@ -126,9 +129,10 @@ jobs:
             flag: visionos
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Install Cocoapods
         run: gem install cocoapods --no-document --quiet
@@ -155,11 +159,12 @@ jobs:
           mv ~/Library/Developer/Xcode/DerivedData/ "./DerivedData/${{ matrix.platform }}"
           
       - name: Code Coverage
-        run: |
-          set -o pipefail
-          export PATH="/usr/local/opt/curl/bin:$PATH"
-          curl --version
-          bash <(curl -s https://codecov.io/bash) -v -D "./DerivedData/${{ matrix.platform }}" -J '^SDWebImage$' -c -X gcov -F "${{ matrix.flag }}"
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
+        with:
+          directory: ./DerivedData/${{ matrix.platform }}
+          flags: ${{ matrix.flag }}
+          verbose: true
+          fail_ci_if_error: false
           
   Build:
     name: Build Library
@@ -171,7 +176,9 @@ jobs:
       SCHEME_NAME: SDWebImage
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Build the SwiftPM
         run: |
